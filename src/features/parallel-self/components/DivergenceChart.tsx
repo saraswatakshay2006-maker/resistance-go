@@ -18,7 +18,8 @@ export function DivergenceChart() {
         // Process data into cumulative time-series
         // We want one point per day where events occurred
         const dailyCounts: Record<string, { p: number, r: number }> = {};
-        let highestDivergenceTask: { title: string; days: number } | null = null;
+        let highestTitle = "";
+        let highestDays = 0;
 
         res.data.forEach((event: any) => {
           // Parallel completion date
@@ -36,11 +37,9 @@ export function DivergenceChart() {
           }
 
           // Check for high divergence (e.g., > 3 days) to trigger toast
-          if (event.divergence_days && event.divergence_days > 3 && !highestDivergenceTask) {
-            highestDivergenceTask = {
-              title: event.tasks?.title || "a task",
-              days: Math.floor(event.divergence_days)
-            };
+          if (event.divergence_days && event.divergence_days > 3 && !highestTitle) {
+            highestTitle = event.tasks?.title || "a task";
+            highestDays = Math.floor(event.divergence_days);
           }
         });
 
@@ -93,8 +92,8 @@ export function DivergenceChart() {
         setData(chartData);
         
         // Show notification once if threshold breached (simulate toast)
-        if (highestDivergenceTask) {
-          setToastMsg(`Parallel-You finished '${highestDivergenceTask.title}' ${highestDivergenceTask.days} days before you did.`);
+        if (highestTitle) {
+          setToastMsg(`Parallel-You finished '${highestTitle}' ${highestDays} days before you did.`);
           setTimeout(() => setToastMsg(null), 8000);
         }
       }
