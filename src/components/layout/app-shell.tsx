@@ -8,6 +8,7 @@ import { Header } from "./header";
 import { useLocalStorage } from "@/hooks/use-local-storage";
 import { useIsMobile } from "@/hooks/use-media-query";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { logoutAction } from "@/features/auth/actions";
 
 interface AppShellProps {
   children: ReactNode;
@@ -35,10 +36,7 @@ export function AppShell({ children, title, subtitle }: AppShellProps) {
   }
 
   async function handleSignOut() {
-    const supabase = getSupabaseBrowserClient();
-    await supabase.auth.signOut();
-    router.push("/login");
-    router.refresh();
+    await logoutAction();
   }
 
   return (

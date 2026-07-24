@@ -49,3 +49,10 @@ export async function registerAction(data: RegisterFormData) {
   revalidatePath("/", "layout");
   redirect("/dashboard");
 }
+
+export async function logoutAction() {
+  const supabase = await getSupabaseServerClient();
+  await supabase.auth.signOut();
+  revalidatePath("/", "layout");
+  redirect("/login");
+}
