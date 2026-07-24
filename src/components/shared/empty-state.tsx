@@ -1,11 +1,12 @@
 "use client";
 
+import { type ReactNode } from "react";
 import { motion } from "framer-motion";
-import { FileQuestion, WifiOff, Search, Inbox, BarChart3, type LucideIcon } from "lucide-react";
+import { FileQuestion, WifiOff, Search, Inbox, BarChart3 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface EmptyStateProps {
-  icon?: LucideIcon;
+  iconNode?: ReactNode;
   title: string;
   description: string;
   action?: {
@@ -16,7 +17,7 @@ interface EmptyStateProps {
 }
 
 export function EmptyState({
-  icon: Icon = Inbox,
+  iconNode,
   title,
   description,
   action,
@@ -34,7 +35,7 @@ export function EmptyState({
       role="status"
     >
       <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-surface-2">
-        <Icon className="h-8 w-8 text-muted" />
+        {iconNode ?? <Inbox className="h-8 w-8 text-muted" />}
       </div>
       <h3 className="mb-2 text-lg font-semibold text-foreground">{title}</h3>
       <p className="mb-6 max-w-sm text-sm text-muted">{description}</p>
@@ -56,7 +57,7 @@ export function EmptyState({
 export function NoResultsState() {
   return (
     <EmptyState
-      icon={Search}
+      iconNode={<Search className="h-8 w-8 text-muted" />}
       title="No results found"
       description="Try adjusting your search or filter criteria to find what you're looking for."
     />
@@ -66,7 +67,7 @@ export function NoResultsState() {
 export function NoDataState() {
   return (
     <EmptyState
-      icon={BarChart3}
+      iconNode={<BarChart3 className="h-8 w-8 text-muted" />}
       title="No data yet"
       description="Start logging your resistance check-ins to see patterns and insights here."
     />
@@ -76,7 +77,7 @@ export function NoDataState() {
 export function OfflineState() {
   return (
     <EmptyState
-      icon={WifiOff}
+      iconNode={<WifiOff className="h-8 w-8 text-muted" />}
       title="You're offline"
       description="It looks like you've lost your internet connection. Some features may be unavailable."
     />
@@ -86,7 +87,7 @@ export function OfflineState() {
 export function NotFoundState() {
   return (
     <EmptyState
-      icon={FileQuestion}
+      iconNode={<FileQuestion className="h-8 w-8 text-muted" />}
       title="Page not found"
       description="The page you're looking for doesn't exist or has been moved."
     />

@@ -1,30 +1,33 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 
-interface UseMediaQueryOptions {
-  defaultValue?: boolean;
+function createMediaQueryStore(query: string) {
+  function subscribe(callback: () => void) {
+    const mediaQuery = window.matchMedia(query);
+    mediaQuery.addEventListener("change", callback);
+    return () => mediaQuery.removeEventListener("change", callback);
+  }
+
+  function getSnapshot() {
+    return window.matchMedia(query).matches;
+  }
+
+  function getServerSnapshot() {
+    return false;
+  }
+
+  return { subscribe, getSnapshot, getServerSnapshot };
 }
 
-export function useMediaQuery(
-  query: string,
-  { defaultValue = false }: UseMediaQueryOptions = {}
-): boolean {
-  const [matches, setMatches] = useState(defaultValue);
+export function useMediaQuery(query: string): boolean {
+  const store = useMemo(() => createMediaQueryStore(query), [query]);
 
-  const handleChange = useCallback((event: MediaQueryListEvent) => {
-    setMatches(event.matches);
-  }, []);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia(query);
-    setMatches(mediaQuery.matches);
-
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, [query, handleChange]);
-
-  return matches;
+  return useSyncExternalStore(
+    store.subscribe,
+    store.getSnapshot,
+    store.getServerSnapshot
+  );
 }
 
 export function useIsMobile(): boolean {

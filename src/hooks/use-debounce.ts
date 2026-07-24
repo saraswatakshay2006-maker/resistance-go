@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 interface UseDebounceOptions {
   delay?: number;
@@ -11,16 +11,14 @@ export function useDebouncedValue<T>(
   delay: number = 300
 ): T {
   const [debouncedValue, setDebouncedValue] = useState(value);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  const previousValueRef = useRef(value);
-  if (previousValueRef.current !== value) {
-    previousValueRef.current = value;
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    timeoutRef.current = setTimeout(() => {
+  useEffect(() => {
+    const timer = setTimeout(() => {
       setDebouncedValue(value);
     }, delay);
-  }
+
+    return () => clearTimeout(timer);
+  }, [value, delay]);
 
   return debouncedValue;
 }

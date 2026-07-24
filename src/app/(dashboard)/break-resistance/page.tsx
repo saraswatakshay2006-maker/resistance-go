@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { PageTransition } from "@/components/animations";
-import { EmptyState } from "@/components/shared";
-import { Zap } from "lucide-react";
+import { TaskForm } from "@/features/resistance/components/TaskForm";
+import { TaskList } from "@/features/resistance/components/TaskList";
+import { getTasksAction } from "@/features/resistance/actions";
 
 export const metadata: Metadata = {
   title: "Break Resistance",
 };
 
-export default function BreakResistancePage() {
+export default async function BreakResistancePage() {
+  const { data: tasks } = await getTasksAction();
+
   return (
     <PageTransition>
       <div className="space-y-6">
@@ -15,11 +18,18 @@ export default function BreakResistancePage() {
           <h1 className="text-2xl font-bold tracking-tight">Break Resistance</h1>
           <p className="text-muted">Decompose blocks into actionable steps.</p>
         </div>
-        <EmptyState
-          icon={Zap}
-          title="Break Resistance coming soon"
-          description="This feature will help you break down resistance into smaller, manageable tasks. Built in Phase 5."
-        />
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="lg:col-span-1">
+            <div className="bg-surface-0 border border-border/50 rounded-xl p-6 sticky top-6">
+              <h2 className="text-lg font-semibold mb-4">Add Step</h2>
+              <TaskForm />
+            </div>
+          </div>
+          <div className="lg:col-span-2">
+            <TaskList tasks={tasks || []} />
+          </div>
+        </div>
       </div>
     </PageTransition>
   );

@@ -64,7 +64,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={inter.variable} suppressHydrationWarning>
-      <body className="noise-overlay">
+      <body className="noise-overlay" suppressHydrationWarning>
         <ThemeProvider>
           {children}
         </ThemeProvider>
