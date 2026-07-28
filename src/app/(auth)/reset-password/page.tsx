@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Reset Password",
-  description: "Set your new Resistance OS password",
+  description: "Reset your Resistance OS account password",
+  alternates: {
+    canonical: "/reset-password",
+  },
 };
 
 export default function ResetPasswordPage() {

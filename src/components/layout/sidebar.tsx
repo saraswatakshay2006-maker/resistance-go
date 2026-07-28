@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronLeft,
   LogOut,
-  Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DASHBOARD_NAV, USER_NAV, APP_NAME } from "@/lib/constants";
@@ -64,8 +64,8 @@ export function Sidebar({ collapsed, onToggle, onSignOut }: SidebarProps) {
                 exit={{ opacity: 0, x: -10 }}
                 className="flex items-center gap-2.5"
               >
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-secondary">
-                  <Sparkles className="h-4 w-4 text-white" />
+                <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-primary to-secondary">
+                  <Image src="/logo.png" alt="Logo" width={32} height={32} className="h-full w-full object-cover" />
                 </div>
                 <span className="text-sm font-semibold tracking-tight text-foreground">
                   {APP_NAME}
@@ -77,9 +77,9 @@ export function Sidebar({ collapsed, onToggle, onSignOut }: SidebarProps) {
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.8 }}
-                className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-secondary"
+                className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-primary to-secondary"
               >
-                <Sparkles className="h-4 w-4 text-white" />
+                <Image src="/logo.png" alt="Logo" width={32} height={32} className="h-full w-full object-cover" />
               </motion.div>
             )}
           </AnimatePresence>

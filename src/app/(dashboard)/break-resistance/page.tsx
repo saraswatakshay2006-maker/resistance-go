@@ -6,6 +6,10 @@ import { getTasksAction } from "@/features/resistance/actions";
 
 export const metadata: Metadata = {
   title: "Break Resistance",
+  description: "Break down your resistance into manageable tasks.",
+  alternates: {
+    canonical: "/break-resistance",
+  },
 };
 
 export default async function BreakResistancePage() {

@@ -6,6 +6,10 @@ import { Activity } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "History",
+  description: "View your past resistance logs and check-ins.",
+  alternates: {
+    canonical: "/history",
+  },
 };
 
 export default async function HistoryPage() {

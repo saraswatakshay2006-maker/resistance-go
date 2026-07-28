@@ -5,6 +5,10 @@ import { getSettingsAction } from "@/features/settings/actions";
 
 export const metadata: Metadata = {
   title: "Settings",
+  description: "Configure your Resistance OS preferences.",
+  alternates: {
+    canonical: "/settings",
+  },
 };
 
 export default async function SettingsPage() {

@@ -5,6 +5,10 @@ import { getProfileAction } from "@/features/settings/actions";
 
 export const metadata: Metadata = {
   title: "Profile",
+  description: "Manage your user profile and personal information.",
+  alternates: {
+    canonical: "/profile",
+  },
 };
 
 export default async function ProfilePage() {

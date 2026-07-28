@@ -13,12 +13,13 @@ export function ProfileForm({ initialData }: { initialData: ProfileFormData | nu
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isDirty },
   } = useForm<ProfileFormData>({
     resolver: zodResolver(profileSchema),
-    defaultValues: initialData || {
-      fullName: "",
-      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    mode: "onChange",
+    defaultValues: {
+      fullName: initialData?.fullName || "",
+      timezone: initialData?.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone,
     },
   });
 

@@ -7,6 +7,10 @@ import { BarChart3, Activity } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Analytics",
+  description: "Dive deep into your resistance patterns with detailed analytics.",
+  alternates: {
+    canonical: "/analytics",
+  },
 };
 
 export default async function AnalyticsPage() {

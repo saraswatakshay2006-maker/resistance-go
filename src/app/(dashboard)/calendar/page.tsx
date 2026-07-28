@@ -5,6 +5,10 @@ import { ResistanceCalendar } from "@/features/analytics/components/ResistanceCa
 
 export const metadata: Metadata = {
   title: "Calendar",
+  description: "View your resistance history on a calendar.",
+  alternates: {
+    canonical: "/calendar",
+  },
 };
 
 export default async function CalendarPage() {

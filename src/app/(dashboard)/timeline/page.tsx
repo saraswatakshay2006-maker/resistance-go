@@ -6,6 +6,10 @@ import { Activity } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Timeline",
+  description: "A chronological view of your resistance events.",
+  alternates: {
+    canonical: "/timeline",
+  },
 };
 
 export default async function TimelinePage() {

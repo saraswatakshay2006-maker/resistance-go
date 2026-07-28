@@ -6,6 +6,10 @@ import { format } from "date-fns";
 
 export const metadata: Metadata = {
   title: "Reflection",
+  description: "Journal your thoughts and reflect on your resistance.",
+  alternates: {
+    canonical: "/reflection",
+  },
 };
 
 export default async function ReflectionPage() {

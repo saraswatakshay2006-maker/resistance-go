@@ -1,24 +1,8 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { getTodayComparisonAction } from "../actions";
 
-export function ParallelSelfPanel() {
-  const [data, setData] = useState<{ parallel: number; real: number } | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function loadData() {
-      const res = await getTodayComparisonAction();
-      if (res.data) setData(res.data);
-      setLoading(false);
-    }
-    loadData();
-  }, []);
-
-  if (loading) {
-    return <div className="animate-pulse h-24 bg-surface-1/50 rounded-xl" />;
-  }
+export async function ParallelSelfPanel() {
+  const res = await getTodayComparisonAction();
+  const data = res.data;
 
   if (!data) return null;
 

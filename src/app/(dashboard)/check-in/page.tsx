@@ -4,6 +4,10 @@ import { CheckInForm } from "@/features/resistance/components/CheckInForm";
 
 export const metadata: Metadata = {
   title: "Resistance Check-in",
+  description: "Log your daily resistance and uncover patterns.",
+  alternates: {
+    canonical: "/check-in",
+  },
 };
 
 export default function CheckInPage() {

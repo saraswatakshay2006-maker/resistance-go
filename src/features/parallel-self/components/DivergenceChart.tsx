@@ -1,27 +1,27 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState } from "react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { format, parseISO } from "date-fns";
-import { getDivergenceDataAction } from "../actions";
 import { motion, AnimatePresence } from "framer-motion";
 
-export function DivergenceChart() {
+interface DivergenceChartProps {
+  events: any[];
+}
+
+export function DivergenceChart({ events }: DivergenceChartProps) {
   const [data, setData] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    async function loadData() {
-      const res = await getDivergenceDataAction();
-      if (res.data) {
+    if (events) {
         // Process data into cumulative time-series
         // We want one point per day where events occurred
         const dailyCounts: Record<string, { p: number, r: number }> = {};
         let highestTitle = "";
         let highestDays = 0;
 
-        res.data.forEach((event: any) => {
+        events.forEach((event: any) => {
           // Parallel completion date
           if (event.parallel_completed_at) {
             const pDate = format(parseISO(event.parallel_completed_at), "yyyy-MM-dd");
@@ -96,19 +96,8 @@ export function DivergenceChart() {
           setToastMsg(`Parallel-You finished '${highestTitle}' ${highestDays} days before you did.`);
           setTimeout(() => setToastMsg(null), 8000);
         }
-      }
-      setLoading(false);
     }
-    loadData();
-  }, []);
-
-  if (loading) {
-    return (
-      <div className="h-[300px] w-full flex items-center justify-center bg-surface-1/50 rounded-xl animate-pulse">
-        <p className="text-muted">Loading divergence data...</p>
-      </div>
-    );
-  }
+  }, [events]);
 
 
   return (

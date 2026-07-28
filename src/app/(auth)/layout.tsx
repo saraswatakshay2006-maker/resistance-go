@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Sparkles } from "lucide-react";
+import Link from "next/link";
+import Image from "next/image";
 
 interface AuthLayoutProps {
   children: ReactNode;
@@ -17,8 +18,8 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
         </div>
 
         <div className="relative max-w-md text-center">
-          <div className="mx-auto mb-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-secondary shadow-glow">
-            <Sparkles className="h-8 w-8 text-white" />
+          <div className="mx-auto mb-8 flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-secondary shadow-lg">
+            <Image src="/logo.png" alt="Logo" width={64} height={64} className="h-full w-full object-cover" />
           </div>
           <h1 className="mb-4 text-3xl font-bold tracking-tight">
             Resistance OS

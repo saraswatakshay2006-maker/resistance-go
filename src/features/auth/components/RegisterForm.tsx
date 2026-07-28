@@ -9,6 +9,7 @@ import { registerAction } from "../actions";
 export function RegisterForm() {
   const [isPending, startTransition] = useTransition();
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
   const {
     register,
@@ -16,6 +17,7 @@ export function RegisterForm() {
     formState: { errors },
   } = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
+    mode: "onChange",
     defaultValues: {
       fullName: "",
       email: "",
@@ -26,10 +28,13 @@ export function RegisterForm() {
 
   const onSubmit = (data: RegisterFormData) => {
     setErrorMsg(null);
+    setSuccessMsg(null);
     startTransition(async () => {
       const result = await registerAction(data);
       if (result?.error) {
         setErrorMsg(result.error);
+      } else if (result?.success && result.message) {
+        setSuccessMsg(result.message);
       }
     });
   };
@@ -39,6 +44,12 @@ export function RegisterForm() {
       {errorMsg && (
         <div className="p-3 text-sm rounded-lg bg-red-500/10 text-red-500 border border-red-500/20">
           {errorMsg}
+        </div>
+      )}
+      
+      {successMsg && (
+        <div className="p-3 text-sm rounded-lg bg-green-500/10 text-green-500 border border-green-500/20">
+          {successMsg}
         </div>
       )}
 

@@ -5,6 +5,9 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Create Account",
   description: "Create your Resistance OS account and start understanding your resistance patterns",
+  alternates: {
+    canonical: "/register",
+  },
 };
 
 export default function RegisterPage() {

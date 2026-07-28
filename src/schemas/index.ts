@@ -23,7 +23,8 @@ export const registerSchema = z
       .string()
       .min(1, "Full name is required")
       .min(2, "Name must be at least 2 characters")
-      .max(100, "Name must be less than 100 characters"),
+      .max(100, "Name must be less than 100 characters")
+      .regex(/^[a-zA-Z\s\-']+$/, "Name can only contain letters, spaces, hyphens, and apostrophes"),
     email: z
       .string()
       .min(1, "Email is required")
@@ -141,7 +142,8 @@ export const profileSchema = z.object({
   fullName: z
     .string()
     .min(2, "Name must be at least 2 characters")
-    .max(100, "Name must be less than 100 characters"),
+    .max(100, "Name must be less than 100 characters")
+    .regex(/^[a-zA-Z\s\-']+$/, "Name can only contain letters, spaces, hyphens, and apostrophes"),
   timezone: z.string().min(1, "Timezone is required"),
 });
 

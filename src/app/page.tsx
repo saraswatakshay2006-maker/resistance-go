@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   Activity,
@@ -6,10 +7,19 @@ import {
   BarChart3,
   Shield,
   Brain,
-  Sparkles,
   Target,
   TrendingUp,
 } from "lucide-react";
+
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Home | Resistance OS",
+  description: "A new approach to productivity. Understand your resistance and break through it.",
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function LandingPage() {
   return (
@@ -24,8 +34,8 @@ export default function LandingPage() {
       {/* Navigation */}
       <nav className="relative z-10 flex items-center justify-between px-6 py-5 md:px-12" aria-label="Landing navigation">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-secondary">
-            <Sparkles className="h-5 w-5 text-white" />
+          <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-primary to-secondary">
+            <Image src="/logo.png" alt="Resistance OS Logo" width={36} height={36} className="h-full w-full object-cover" />
           </div>
           <span className="text-lg font-bold tracking-tight">Resistance OS</span>
         </div>
@@ -177,7 +187,7 @@ export default function LandingPage() {
       <footer className="relative z-10 border-t border-border px-6 py-8">
         <div className="mx-auto flex max-w-6xl items-center justify-between">
           <div className="flex items-center gap-2 text-sm text-muted">
-            <Sparkles className="h-4 w-4 text-primary" />
+            <Image src="/logo.png" alt="Logo" width={16} height={16} className="h-4 w-4 rounded-sm" />
             <span>Resistance OS</span>
           </div>
           <p className="text-xs text-muted-foreground">

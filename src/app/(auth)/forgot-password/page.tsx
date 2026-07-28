@@ -4,7 +4,10 @@ import { ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Forgot Password",
-  description: "Reset your Resistance OS password",
+  description: "Recover your Resistance OS account",
+  alternates: {
+    canonical: "/forgot-password",
+  },
 };
 
 export default function ForgotPasswordPage() {
