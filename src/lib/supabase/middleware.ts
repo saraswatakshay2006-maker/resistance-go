@@ -42,7 +42,7 @@ export async function updateSession(request: NextRequest) {
   const isApiRoute = pathname.startsWith("/api/");
 
   // Skip middleware for API routes and static assets
-  if (isApiRoute || pathname.startsWith("/_next/")) {
+  if (isApiRoute || pathname.startsWith("/_next/") || pathname === "/sitemap.xml" || pathname === "/robots.txt") {
     return supabaseResponse;
   }
 
