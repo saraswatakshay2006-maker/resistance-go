@@ -10,7 +10,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://resistance-go.vercel.app"),
+  metadataBase: new URL(process.env.NODE_ENV === 'development' ? 'http://localhost:3000' : 'https://resistance-go.vercel.app'),
   title: {
     default: "Resistance OS — Don't manage tasks. Understand resistance.",
     template: "%s | Resistance OS",
