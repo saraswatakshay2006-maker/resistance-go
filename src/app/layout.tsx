@@ -11,12 +11,13 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NODE_ENV === 'development' ? 'http://localhost:3000' : 'https://resistance-go.vercel.app'),
+  applicationName: "Resistance Go",
   title: {
-    default: "Resistance OS — Don't manage tasks. Understand resistance.",
-    template: "%s | Resistance OS",
+    default: "Resistance Go — Don't manage tasks. Understand resistance.",
+    template: "%s | Resistance Go",
   },
   description:
-    "Traditional productivity apps ask what you need to do. Resistance OS asks what is stopping you from making progress. Understand your behavior patterns and break through resistance.",
+    "Traditional productivity apps ask what you need to do. Resistance Go asks what is stopping you from making progress. Understand your behavior patterns and break through resistance.",
   keywords: [
     "productivity",
     "resistance",
@@ -26,19 +27,19 @@ export const metadata: Metadata = {
     "mental health",
     "journaling",
   ],
-  authors: [{ name: "Resistance OS" }],
-  creator: "Resistance OS",
+  authors: [{ name: "Resistance Go" }],
+  creator: "Resistance Go",
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "Resistance OS",
-    title: "Resistance OS — Don't manage tasks. Understand resistance.",
+    siteName: "Resistance Go",
+    title: "Resistance Go — Don't manage tasks. Understand resistance.",
     description:
       "Understand your behavior patterns and break through resistance.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Resistance OS",
+    title: "Resistance Go",
     description:
       "Don't manage tasks. Understand resistance.",
   },

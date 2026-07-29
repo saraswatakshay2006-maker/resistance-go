@@ -14,7 +14,7 @@ import {
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Home | Resistance OS",
+  title: "Home | Resistance Go",
   description: "A new approach to productivity. Understand your resistance and break through it.",
   alternates: {
     canonical: "/",
@@ -35,9 +35,9 @@ export default function LandingPage() {
       <nav className="relative z-10 flex items-center justify-between px-6 py-5 md:px-12" aria-label="Landing navigation">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-primary to-secondary">
-            <Image src="/logo.png" alt="Resistance OS Logo" width={36} height={36} className="h-full w-full object-cover" />
+            <Image src="/logo.png" alt="Resistance Go Logo" width={36} height={36} className="h-full w-full object-cover" />
           </div>
-          <span className="text-lg font-bold tracking-tight">Resistance OS</span>
+          <span className="text-lg font-bold tracking-tight">Resistance Go</span>
         </div>
         <div className="flex items-center gap-3">
           <Link
@@ -74,7 +74,7 @@ export default function LandingPage() {
         <p className="mx-auto mb-10 max-w-2xl text-lg text-muted sm:text-xl">
           Traditional productivity apps ask what you need to do.
           <br className="hidden sm:block" />
-          Resistance OS asks{" "}
+          Resistance Go asks{" "}
           <span className="font-medium text-foreground">
             what is stopping you from making progress.
           </span>
@@ -169,7 +169,7 @@ export default function LandingPage() {
               Ready to understand your resistance?
             </h2>
             <p className="mx-auto mb-8 max-w-lg text-muted">
-              Join Resistance OS and start building self-awareness around what
+              Join Resistance Go and start building self-awareness around what
               holds you back. It takes less than 2 minutes.
             </p>
             <Link
@@ -188,7 +188,7 @@ export default function LandingPage() {
         <div className="mx-auto flex max-w-6xl items-center justify-between">
           <div className="flex items-center gap-2 text-sm text-muted">
             <Image src="/logo.png" alt="Logo" width={16} height={16} className="h-4 w-4 rounded-sm" />
-            <span>Resistance OS</span>
+            <span>Resistance Go</span>
           </div>
           <p className="text-xs text-muted-foreground">
             Built with intention. Not another productivity app.

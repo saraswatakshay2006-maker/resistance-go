@@ -5,7 +5,7 @@ import { getSettingsAction } from "@/features/settings/actions";
 
 export const metadata: Metadata = {
   title: "Settings",
-  description: "Configure your Resistance OS preferences.",
+  description: "Configure your Resistance Go preferences.",
   alternates: {
     canonical: "/settings",
   },
@@ -19,7 +19,7 @@ export default async function SettingsPage() {
       <div className="space-y-6">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Settings</h1>
-          <p className="text-muted">Customize your Resistance OS experience.</p>
+          <p className="text-muted">Customize your Resistance Go experience.</p>
         </div>
         
         <div className="bg-surface-0 border border-border/50 rounded-xl p-6 sm:p-8">

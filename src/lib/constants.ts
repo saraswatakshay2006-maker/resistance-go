@@ -12,10 +12,10 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export const APP_NAME = "Resistance OS" as const;
+export const APP_NAME = "Resistance Go" as const;
 export const APP_TAGLINE = "Don't manage tasks. Understand resistance." as const;
 export const APP_DESCRIPTION =
-  "Traditional productivity apps ask what you need to do. Resistance OS asks what is stopping you from making progress." as const;
+  "Traditional productivity apps ask what you need to do. Resistance Go asks what is stopping you from making progress." as const;
 
 export interface NavItem {
   label: string;

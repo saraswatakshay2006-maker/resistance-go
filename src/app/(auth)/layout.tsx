@@ -22,7 +22,7 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
             <Image src="/logo.png" alt="Logo" width={64} height={64} className="h-full w-full object-cover" />
           </div>
           <h1 className="mb-4 text-3xl font-bold tracking-tight">
-            Resistance OS
+            Resistance Go
           </h1>
           <p className="text-lg text-muted">
             Don&apos;t manage tasks.

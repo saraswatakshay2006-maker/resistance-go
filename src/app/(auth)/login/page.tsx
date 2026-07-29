@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Sign In",
-  description: "Sign in to your Resistance OS account",
+  description: "Sign in to your Resistance Go account",
   alternates: {
     canonical: "/login",
   },
@@ -15,7 +15,7 @@ export default function LoginPage() {
     <div>
       {/* Mobile logo */}
       <div className="mb-8 text-center lg:hidden">
-        <h1 className="text-2xl font-bold">Resistance OS</h1>
+        <h1 className="text-2xl font-bold">Resistance Go</h1>
         <p className="text-sm text-muted">
           Don&apos;t manage tasks. Understand resistance.
         </p>

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Create Account",
-  description: "Create your Resistance OS account and start understanding your resistance patterns",
+  description: "Create your Resistance Go account and start understanding your resistance patterns",
   alternates: {
     canonical: "/register",
   },
@@ -15,7 +15,7 @@ export default function RegisterPage() {
     <div>
       {/* Mobile logo */}
       <div className="mb-8 text-center lg:hidden">
-        <h1 className="text-2xl font-bold">Resistance OS</h1>
+        <h1 className="text-2xl font-bold">Resistance Go</h1>
         <p className="text-sm text-muted">
           Don&apos;t manage tasks. Understand resistance.
         </p>

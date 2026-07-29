@@ -1,4 +1,4 @@
-# Resistance OS
+# Resistance Go
 
 > **"Don't manage tasks. Understand resistance."**
 

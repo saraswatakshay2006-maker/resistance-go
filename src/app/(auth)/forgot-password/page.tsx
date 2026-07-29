@@ -4,7 +4,7 @@ import { ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Forgot Password",
-  description: "Recover your Resistance OS account",
+  description: "Recover your Resistance Go account",
   alternates: {
     canonical: "/forgot-password",
   },
